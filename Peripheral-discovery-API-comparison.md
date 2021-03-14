@@ -10,7 +10,7 @@ Various options may be set with `SetDiscoveryFilter(dict filter)`, e.g. to filte
 
 ## Get peripherals
 
-BlueZ maintains a set of peripherals which it knows about as D-Bus objects implementing ['org.bluez.Device1`](https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/doc/device-api.txt). These may be queried cheaply at any time (without talking to hardware) to get the latest information that BlueZ knows about them. The set of peripherals is system-wide and persistent, so will change in response to other applications using Bluetooth (e.g. starting scans, connecting to devices). It includes not just peripherals which are currently in range, but also those that were discovered at some point in the past, or that have been paired.
+BlueZ maintains a set of peripherals which it knows about as D-Bus objects implementing [`org.bluez.Device1`](https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/doc/device-api.txt). These may be queried cheaply at any time (without talking to hardware) to get the latest information that BlueZ knows about them. The set of peripherals is system-wide and persistent, so will change in response to other applications using Bluetooth (e.g. starting scans, connecting to devices). It includes not just peripherals which are currently in range, but also those that were discovered at some point in the past, or that have been paired.
 
 There are no events directly corresponding to advertisements, but it is possible to use standard D-Bus interfaces to subscribe to signals for new objects being added (via `org.freedesktop.DBus.ObjectManager.InterfacesAdded`) or some properties being updated (via `org.freedesktop.DBus.Properties.PropertiesChanged`).
 
