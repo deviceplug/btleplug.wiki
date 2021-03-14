@@ -28,6 +28,20 @@ A [CBCentralManagerDelegate](https://developer.apple.com/documentation/corebluet
 
 Note that CoreBluetooth doesn't expose the MAC addresses of peripherals to applications, only the unique IDs which it assigns internally.
 
+# UWP (Windows)
+
+## Start scan
+
+A scan can be started by creating a [`BluetoothLEAdvertisementWatcher`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementwatcher) and calling [`Start`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementwatcher.start) on it. A filter on advertisement properties or RSSI may be set. [`ScanningMode`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementwatcher.scanningmode) can be set to active, passive or none. None appears to be an opportunistic mode, where advertisements will be received if other applications are scanning, but otherwise no scanning will happen.
+
+## Get peripherals
+
+The `BluetoothLEAdvertisementWatcher.Received` event will be sent when an advertisement is received. The [`BluetoothLEAdvertisementReceivedEventArgs`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementreceivedeventargs) include the MAC address, RSSI, timestamp, and the [`BluetoothLEAdvertisement`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisement) which in turn contains the name, manufacturer-specific data, and raw data sections from which we can decode the service data.
+
+Alternatively, [`DeviceInformation.FindAllAsync`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.enumeration.deviceinformation.findallasync) may be used to find devices matching a particular filter (e.g. all BLE devices). There are also interfaces to show a prompt to the user to let them select a device. The [device enumeration sample](https://docs.microsoft.com/en-us/samples/microsoft/windows-universal-samples/deviceenumerationandpairing/) lists some different approaches.
+
+A `BluetoothLEDevice` may also be constructed directly from a MAC address with [`BluetoothLEDevice.FromBluetoothAddressAsync`](https://docs.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothledevice.frombluetoothaddressasync?view=winrt-19041#Windows_Devices_Bluetooth_BluetoothLEDevice_FromBluetoothAddressAsync_System_UInt64_).
+
 # Android
 
 ## Start scan
