@@ -27,3 +27,19 @@ A [CBCentralManagerDelegate](https://developer.apple.com/documentation/corebluet
 `CBCentralManager` also has two methods to retrieve peripherals directly: [`retrieveConnectedPeripheralsWithServices:`](https://developer.apple.com/documentation/corebluetooth/cbcentralmanager/1518924-retrieveconnectedperipheralswith?language=objc) to get all connected peripherals with a particular set of service UUIDs, and [`retrievePeripheralsWithIdentifiers:`](https://developer.apple.com/documentation/corebluetooth/cbcentralmanager/1519127-retrieveperipheralswithidentifie?language=objc) to look them up by ID. The latter could be used by an application to connect to a peripheral it has previously connected to without having to scan again.
 
 Note that CoreBluetooth doesn't expose the MAC addresses of peripherals to applications, only the unique IDs which it assigns internally.
+
+# Android
+
+## Start scan
+
+A BLE scan in the foreground may be started with [`BluetoothLeScanner#startScan(List<ScanFilter>,ScanSettings,ScanCallback)`](https://developer.android.com/reference/android/bluetooth/le/BluetoothLeScanner#startScan(java.util.List%3Candroid.bluetooth.le.ScanFilter%3E,%20android.bluetooth.le.ScanSettings,%20android.bluetooth.le.ScanCallback)). The [`ScanSettings`](https://developer.android.com/reference/android/bluetooth/le/ScanSettings) control duplicates and the power mode (duty cycle), among other things. There doesn't appear to be a way to explicitly choose between active and passive scanning.
+
+Scanning without a filter will only work while the screen is on; to continue with the screen off a filter must be set.
+
+To continue scanning while the application is not running, [`BluetoothLeScanner#startScan(List<ScanFilter>,ScanSettings,PendingIntent)`](https://developer.android.com/reference/android/bluetooth/le/BluetoothLeScanner#startScan(java.util.List%3Candroid.bluetooth.le.ScanFilter%3E,%20android.bluetooth.le.ScanSettings,%20android.app.PendingIntent)) can be used instead, passing a `PendingIntent` to start the application in response to a matching scan result.
+
+## Get peripherals
+
+Scan results are sent to the [`ScanCallback`](https://developer.android.com/reference/android/bluetooth/le/ScanCallback) or `PendingIntent`, either individually or in batches. Each [`ScanResult`](https://developer.android.com/reference/android/bluetooth/le/ScanResult) includes among other things the RSSI, the [`ScanRecord`](https://developer.android.com/reference/android/bluetooth/le/ScanRecord) with the name, manufacturer-specific data and service data, and the [`BluetoothDevice`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice) which can be used to connect to the peripheral and perform other operations on it.
+
+Individual peripherals can be retrieved by MAC address without a scan with ['BluetoothAdapter#getRemoteDevice(byte[])'](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter#getRemoteDevice(byte[])), and all paired devices can be retrieved with [`BluetoothAdapter#getBondedDevices()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter#getBondedDevices()).
